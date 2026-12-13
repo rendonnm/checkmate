@@ -1,37 +1,79 @@
-export const Movements = () => {
-	const movements = [
-		[
-			{ move: "e4", piece: "♙" },
-			{ move: "e5", piece: "♟︎" },
-		],
-		[
-			{ move: "Nf3", piece: "♘" },
-			{ move: "Nc6", piece: "♞" },
-		],
-	];
+interface Move {
+  notation: string;
+  piece: string;
+}
 
-	return (
-		<article className="bg-blue-950 p-10 text-white rounded-xl">
-			<h2 className="font-bold text-2xl mb-4">Moves</h2>
-			<section>
-				<ol className="list-decimal">
-					{movements.map((pair, index) => {
-						return (
-							<li key={index}>
-								<div className="flex gap-10 text-start">
-									{pair.map((move, moveIndex) => {
-										return (
-											<p key={`${index}-${moveIndex}`} className="min-w-[50px]">
-												{move.move} {move.piece}
-											</p>
-										);
-									})}
-								</div>
-							</li>
-						);
-					})}
-				</ol>
-			</section>
-		</article>
-	);
+interface MovePair {
+  white: Move;
+  black?: Move;
+}
+
+const movements: MovePair[] = [
+  {
+    white: { notation: "e4", piece: "♙" },
+    black: { notation: "e5", piece: "♟︎" },
+  },
+  {
+    white: { notation: "Nf3", piece: "♘" },
+    black: { notation: "Nc6", piece: "♞" },
+  },
+];
+
+export const Movements = () => {
+  return (
+    <aside className="flex min-h-0 w-full shrink-0 flex-col overflow-hidden rounded-xl bg-blue-950 text-white lg:w-80">
+      <header className="flex items-center justify-between border-b border-white/10 p-4">
+        <h2 className="text-lg font-semibold">Moves</h2>
+      </header>
+
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <table className="w-full table-fixed text-sm">
+          <thead className="sticky top-0 bg-blue-950 text-xs text-white/50">
+            <tr>
+              <th scope="col" className="w-12 py-3">
+                #
+              </th>
+              <th scope="col" className="text-left">
+                White
+              </th>
+              <th scope="col" className="text-left">
+                Black
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {movements.map(({ white, black }, index) => (
+              <tr
+                key={index}
+                className="transition-colors odd:bg-white/5 hover:bg-white/10"
+              >
+                <td className="py-2 text-center text-white/40 tabular-nums">
+                  {index + 1}.
+                </td>
+
+                <td>
+                  <MoveCell move={white} />
+                </td>
+
+                <td>{black && <MoveCell move={black} />}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </aside>
+  );
+};
+
+const MoveCell = ({ move }: { move: Move }) => {
+  return (
+    <div className="flex items-center gap-2 py-1">
+      <span aria-hidden="true" className="text-xl leading-none">
+        {move.piece}
+      </span>
+
+      <span className="font-medium">{move.notation}</span>
+    </div>
+  );
 };

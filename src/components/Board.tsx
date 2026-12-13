@@ -18,9 +18,13 @@ export const Board = ({ squares, handleMove }: BoardProps) => {
             row: r,
             column: c,
           };
+
+          const position = `${xAxisTicks[c]}${yAxisTicks.toReversed()[r]}`;
+
           return (
             <Square
-              key={`${xAxisTicks[c]}${yAxisTicks[r]}`}
+              key={position}
+              ariaLabel={position}
               index={index}
               piece={cell}
               handleMove={handleMove}
