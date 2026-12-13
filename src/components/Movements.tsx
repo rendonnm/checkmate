@@ -1,27 +1,12 @@
-interface Move {
-  notation: string;
-  piece: string;
+import type { Move } from "chess.js";
+
+interface MovementsProps {
+  moves: Move[][];
 }
 
-interface MovePair {
-  white: Move;
-  black?: Move;
-}
-
-const movements: MovePair[] = [
-  {
-    white: { notation: "e4", piece: "♙" },
-    black: { notation: "e5", piece: "♟︎" },
-  },
-  {
-    white: { notation: "Nf3", piece: "♘" },
-    black: { notation: "Nc6", piece: "♞" },
-  },
-];
-
-export const Movements = () => {
+export const Movements = ({ moves }: MovementsProps) => {
   return (
-    <aside className="flex min-h-0 w-full shrink-0 flex-col overflow-hidden rounded-xl bg-blue-950 text-white lg:w-80">
+    <aside className="game-movements flex h-full w-full shrink-0 flex-col overflow-hidden rounded-xl bg-blue-950 text-white">
       <header className="flex items-center justify-between border-b border-white/10 p-4">
         <h2 className="text-lg font-semibold">Moves</h2>
       </header>
@@ -43,7 +28,7 @@ export const Movements = () => {
           </thead>
 
           <tbody>
-            {movements.map(({ white, black }, index) => (
+            {moves.map(([move1, move2], index) => (
               <tr
                 key={index}
                 className="transition-colors odd:bg-white/5 hover:bg-white/10"
@@ -52,11 +37,16 @@ export const Movements = () => {
                   {index + 1}.
                 </td>
 
-                <td>
-                  <MoveCell move={white} />
-                </td>
-
-                <td>{black && <MoveCell move={black} />}</td>
+                {move1 && (
+                  <td>
+                    <MoveCell move={move1} />
+                  </td>
+                )}
+                {move2 && (
+                  <td>
+                    <MoveCell move={move2} />
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
@@ -73,7 +63,7 @@ const MoveCell = ({ move }: { move: Move }) => {
         {move.piece}
       </span>
 
-      <span className="font-medium">{move.notation}</span>
+      <span className="font-medium">{move.san}</span>
     </div>
   );
 };

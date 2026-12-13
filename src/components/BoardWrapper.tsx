@@ -10,7 +10,7 @@ interface BoardProps {
 
 export const BoardWrapper = ({ squares, handleMove }: BoardProps) => {
   return (
-    <section className="flex min-w-0 min-h-0 flex-[0_1_auto] flex-col pl-8">
+    <section className="flex min-w-0 min-h-0 flex-[0_1_auto] flex-col pl-8 py-4 pr-3">
       <PlayerRow
         name="Magnus Carlsen"
         className="mb-3"

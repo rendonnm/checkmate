@@ -7,11 +7,15 @@ interface GameProps {
 }
 
 export const Game = ({ showMoves }: GameProps) => {
-  const { squares, handleMove } = useChess();
+  const { squares, moves, handleMove } = useChess();
   return (
-    <section className="flex h-full w-full min-h-0 gap-5 flex-wrap justify-center">
+    <section className="game-layout flex h-full w-full min-h-0 gap-5 flex-wrap justify-center">
       <BoardWrapper squares={squares} handleMove={handleMove} />
-      {showMoves && <Movements />}
+      {showMoves && (
+        <div className="p-3">
+          <Movements moves={moves} />
+        </div>
+      )}
     </section>
   );
 };

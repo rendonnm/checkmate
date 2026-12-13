@@ -44,7 +44,14 @@ export const Square = ({
         setIsOptionToDrop(false);
       }}
     >
-      {piece && <Piece piece={piece.piece} color={piece.color} index={index} />}
+      {piece && (
+        <Piece
+          square={piece.square}
+          type={piece.type}
+          color={piece.color}
+          index={index}
+        />
+      )}
     </div>
   );
 };

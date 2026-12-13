@@ -1,4 +1,5 @@
 import { CHESS_TEAM_COLORS, CHESS_PIECES } from "@/constants/board";
+import { Square, PieceSymbol, Color } from "chess.js";
 
 export type ChessTeamColor =
   (typeof CHESS_TEAM_COLORS)[keyof typeof CHESS_TEAM_COLORS];
@@ -9,8 +10,10 @@ export interface PieceProps {
   piece: ChessPiece;
 }
 
-export interface PieceDataProps extends PieceProps {
-  color: ChessTeamColor;
+export interface PieceDataProps {
+  square: Square;
+  type: PieceSymbol;
+  color: Color;
 }
 
 type Row = number;

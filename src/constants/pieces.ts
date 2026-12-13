@@ -13,20 +13,20 @@ import KnightB from "@/assets/pieces/black/knight.svg";
 import PawnB from "@/assets/pieces/black/pawn.svg";
 
 export const PIECE_SVG = {
-  white: {
-    king: KingW,
-    queen: QueenW,
-    rook: RookW,
-    bishop: BishopW,
-    knight: KnightW,
-    pawn: PawnW,
+  w: {
+    k: KingW,
+    q: QueenW,
+    r: RookW,
+    b: BishopW,
+    n: KnightW,
+    p: PawnW,
   },
-  black: {
-    king: KingB,
-    queen: QueenB,
-    rook: RookB,
-    bishop: BishopB,
-    knight: KnightB,
-    pawn: PawnB,
+  b: {
+    k: KingB,
+    q: QueenB,
+    r: RookB,
+    b: BishopB,
+    n: KnightB,
+    p: PawnB,
   },
 } as const;

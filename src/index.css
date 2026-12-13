@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+.game-layout {
+  container: game / inline-size;
+}
+
+@container game (width >= calc(100vh - 160px + 23.25rem)) {
+  .game-movements {
+    width: 20rem;
+  }
+}
