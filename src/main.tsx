@@ -6,9 +6,9 @@ import { App } from "@/App.tsx";
 const root = document.querySelector("#root");
 
 if (root) {
-	createRoot(root).render(
-		<StrictMode>
-			<App />
-		</StrictMode>,
-	);
+  createRoot(root).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
 }

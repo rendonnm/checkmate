@@ -1,13 +1,13 @@
-import { Header } from "@/components/Header";
+import { Aside } from "@/components/Aside";
 import { Game } from "@/components/Game";
 
 export function App() {
-	return (
-		<div className="flex flex-col h-screen w-screen bg-[#0D1117] overflow-hidden">
-			<Header />
-			<main className="w-full h-full flex flex-col p-8 overflow-auto">
-				<Game />
-			</main>
-		</div>
-	);
+  return (
+    <div className="flex h-screen w-screen bg-[#0D1117] overflow-hidden">
+      <Aside />
+      <main className="w-full h-full flex py-4 pr-3 overflow-auto">
+        <Game />
+      </main>
+    </div>
+  );
 }
